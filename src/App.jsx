@@ -5,7 +5,9 @@ export const SplashContext = createContext(false);
 export const useSplashDone = () => useContext(SplashContext);
 import SplashScreen from '@/components/SplashScreen';
 import PlayoffSplashScreen from '@/components/PlayoffSplashScreen';
-import { PLAYOFFS_MODE } from '@/config/season';
+import { PLAYOFFS_MODE, COUNTDOWN_MODE } from '@/config/season';
+import CountdownPage from '@/components/countdown/CountdownPage';
+import { hasPreviewAccess } from '@/lib/countdownAccess';
 import { QueryClientProvider } from '@tanstack/react-query'
 import { queryClientInstance } from '@/lib/query-client'
 import { BrowserRouter as Router, Route, Routes, Navigate } from 'react-router-dom';
@@ -103,7 +105,10 @@ const shouldShowSplash = () => {
   }
 };
 
-function App() {
+// Decided once per page load: in-app navigation drops the ?preview= parameter.
+const SHOW_COUNTDOWN = COUNTDOWN_MODE && !hasPreviewAccess();
+
+function LiveSite() {
   const [showSplash, setShowSplash] = useState(shouldShowSplash);
   // When the splash is skipped, downstream consumers must not wait on it.
   const [splashDone, setSplashDone] = useState(() => !shouldShowSplash());
@@ -137,6 +142,10 @@ function App() {
       </PendingTeamProvider>
     </AuthProvider>
   );
+}
+
+function App() {
+  return SHOW_COUNTDOWN ? <CountdownPage /> : <LiveSite />;
 }
 
 export default App

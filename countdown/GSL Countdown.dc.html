@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Barlow+Condensed:wght@500;600;700&amp;display=swap">
+<style>
+html,body{margin:0;height:100%;background:#060404;}
+a{color:#D2142A;}a:hover{color:#F2333F;}
+@keyframes gslFlipTop{from{transform:rotateX(0deg);filter:brightness(1)}to{transform:rotateX(-90deg);filter:brightness(.55)}}
+@keyframes gslFlipBot{from{transform:rotateX(90deg);filter:brightness(1.4)}to{transform:rotateX(0deg);filter:brightness(1)}}
+@keyframes gslPulse{0%{opacity:1}100%{opacity:0}}
+@keyframes gslBeat{0%{opacity:.9}100%{opacity:0}}
+@keyframes gslDrift{0%{transform:translate3d(-6%,0,0) scale(1)}100%{transform:translate3d(6%,-3%,0) scale(1.08)}}
+@keyframes gslSweep{0%{transform:translateX(-120%) skewX(-20deg)}60%,100%{transform:translateX(320%) skewX(-20deg)}}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none !important;transition:none !important;}}
+</style>
+</helmet>
+<div data-screen-label="Match day" style="position:relative;width:100%;height:100%;min-height:100%;overflow:hidden;background:#060404;container-type:inline-size;color:#FFFFFF;font-family:'Barlow Condensed',sans-serif;">
+  <div style="position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 55%, #3a0508 0%, #160203 45%, #060404 80%);"></div>
+  <div style="position:absolute;left:-30%;right:-30%;bottom:-20%;height:75%;transform:perspective(800px) rotateX(60deg);transform-origin:50% 100%;background:repeating-linear-gradient(90deg, rgba(255,255,255,0.035) 0 5%, transparent 5% 10%);-webkit-mask-image:linear-gradient(to top, #000 5%, transparent 80%);mask-image:linear-gradient(to top, #000 5%, transparent 80%);">
+    <div style="position:absolute;top:0;bottom:0;left:50%;width:2px;background:rgba(255,255,255,0.1);"></div>
+    <div style="position:absolute;left:50%;top:50%;width:22%;aspect-ratio:1;transform:translate(-50%,-50%);border:2px solid rgba(255,255,255,0.1);border-radius:50%;"></div>
+  </div>
+  <div style="position:absolute;top:-20%;left:-6cqw;width:9cqw;height:140%;background:#D2142A;transform:skewX(-18deg);opacity:0.9;"></div>
+  <div style="position:absolute;top:-20%;left:5cqw;width:1.6cqw;height:140%;background:#D2142A;transform:skewX(-18deg);opacity:0.55;"></div>
+  <div style="position:absolute;top:-20%;right:-6cqw;width:9cqw;height:140%;background:#D2142A;transform:skewX(-18deg);opacity:0.9;"></div>
+  <div style="position:absolute;top:-20%;right:5cqw;width:1.6cqw;height:140%;background:#D2142A;transform:skewX(-18deg);opacity:0.55;"></div>
+  <div style="position:absolute;top:0;bottom:0;left:0;width:30%;background:linear-gradient(90deg, transparent, rgba(255,255,255,0.07), transparent);animation:gslSweep 6s cubic-bezier(.6,0,.3,1) infinite;"></div>
+  <div style="position:absolute;left:-20%;top:10%;width:80%;height:80%;background:radial-gradient(ellipse at center, rgba(255,220,220,0.06), transparent 65%);filter:blur(20px);animation:gslDrift 30s ease-in-out infinite alternate;"></div>
+  {{ urgentGlow }}
+  <div style="position:absolute;inset:0;background:repeating-linear-gradient(0deg, rgba(0,0,0,0.18) 0 1px, transparent 1px 3px);pointer-events:none;"></div>
+  <div style="position:relative;z-index:2;box-sizing:border-box;min-height:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(16px,2.6cqw,36px);padding:clamp(28px,4cqw,56px) clamp(14px,calc(11cqw - 28px),150px);">
+    <sc-if value="{{ isGrid }}" hint-placeholder-val="{{ true }}">
+    <div style="position:relative;width:clamp(110px,11cqw,170px);aspect-ratio:3.6;flex:none;margin-bottom:clamp(16px,2.4cqw,36px);">
+      <img src="assets/gsl-logo.jpg" alt="GTA Super League" style="position:absolute;left:0;top:50%;display:block;width:100%;aspect-ratio:1;transform:translateY(-50.8%);mix-blend-mode:screen;pointer-events:none;">
+    </div>
+    <h1 style="margin:0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0.35em;font-family:'Anton',sans-serif;font-weight:400;font-size:clamp(24px,3.6cqw,56px);line-height:1;letter-spacing:0.02em;text-transform:uppercase;text-align:center;">
+      <span style="color:#FFFFFF;">MAJOR ANNOUNCEMENT</span>
+      <span style="background:#D2142A;color:#FFFFFF;padding:0.08em 0.3em 0.04em;">COMING SOON</span>
+    </h1>
+    <div style="width:100%;max-width:1180px;display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(10px,1.6cqw,22px);">
+      <div style="flex:1 1 300px;display:flex;gap:clamp(10px,1.6cqw,22px);">
+        <div style="flex:1 1 0;min-width:0;position:relative;container-type:inline-size;aspect-ratio:0.78;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,0.7);">
+          {{ f.days }}
+          <div style="position:absolute;inset:0;border:1px solid rgba(242,51,63,0.8);pointer-events:none;z-index:6;"></div>
+          <div style="position:absolute;left:0;top:0;z-index:7;background:#D2142A;color:#FFFFFF;font-weight:700;font-size:clamp(10px,7cqw,15px);letter-spacing:0.22em;padding:0.35em 0.7em 0.3em;">DAYS</div>
+        </div>
+        <div style="flex:1 1 0;min-width:0;position:relative;container-type:inline-size;aspect-ratio:0.78;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,0.7);">
+          {{ f.hours }}
+          <div style="position:absolute;inset:0;border:1px solid rgba(242,51,63,0.8);pointer-events:none;z-index:6;"></div>
+          <div style="position:absolute;left:0;top:0;z-index:7;background:#D2142A;color:#FFFFFF;font-weight:700;font-size:clamp(10px,7cqw,15px);letter-spacing:0.22em;padding:0.35em 0.7em 0.3em;">HOURS</div>
+        </div>
+      </div>
+      <div style="flex:1 1 300px;display:flex;gap:clamp(10px,1.6cqw,22px);">
+        <div style="flex:1 1 0;min-width:0;position:relative;container-type:inline-size;aspect-ratio:0.78;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,0.7);">
+          {{ f.minutes }}
+          <div style="position:absolute;inset:0;border:1px solid rgba(242,51,63,0.8);pointer-events:none;z-index:6;"></div>
+          <div style="position:absolute;left:0;top:0;z-index:7;background:#D2142A;color:#FFFFFF;font-weight:700;font-size:clamp(10px,7cqw,15px);letter-spacing:0.22em;padding:0.35em 0.7em 0.3em;">MINUTES</div>
+        </div>
+        <div style="flex:1 1 0;min-width:0;position:relative;container-type:inline-size;aspect-ratio:0.78;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,0.7);">
+          {{ f.seconds }}
+          <div style="position:absolute;inset:0;border:1px solid rgba(242,51,63,0.8);pointer-events:none;z-index:6;"></div>
+          <div style="position:absolute;left:0;top:0;z-index:7;background:#D2142A;color:#FFFFFF;font-weight:700;font-size:clamp(10px,7cqw,15px);letter-spacing:0.22em;padding:0.35em 0.7em 0.3em;">SECONDS</div>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+    <sc-if value="{{ isRow }}" hint-placeholder-val="{{ false }}">
+    <div style="width:100%;display:flex;flex-direction:column;align-items:center;gap:clamp(36px,10cqw,56px);margin-bottom:clamp(8px,4cqw,24px);">
+    <div style="position:relative;width:clamp(120px,34cqw,180px);aspect-ratio:3.6;flex:none;margin-bottom:clamp(28px,10cqw,48px);">
+      <img src="assets/gsl-logo.jpg" alt="GTA Super League" style="position:absolute;left:0;top:50%;display:block;width:100%;aspect-ratio:1;transform:translateY(-50.8%);mix-blend-mode:screen;pointer-events:none;">
+    </div>
+    <h1 style="margin:0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0.35em;font-family:'Anton',sans-serif;font-weight:400;font-size:clamp(24px,3.6cqw,56px);line-height:1;letter-spacing:0.02em;text-transform:uppercase;text-align:center;">
+      <span style="color:#FFFFFF;">MAJOR ANNOUNCEMENT</span>
+      <span style="background:#D2142A;color:#FFFFFF;padding:0.08em 0.3em 0.04em;">COMING SOON</span>
+    </h1>
+    <div style="width:100%;max-width:1180px;display:flex;gap:clamp(6px,1.6cqw,22px);">
+      <div style="flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:8px;">
+        <div style="position:relative;container-type:inline-size;aspect-ratio:0.64;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,0.7);">
+          {{ f.days }}
+          <div style="position:absolute;inset:0;border:1px solid rgba(242,51,63,0.8);pointer-events:none;z-index:6;"></div>
+          <div style="position:absolute;left:0;right:0;bottom:0;height:3px;background:#D2142A;z-index:7;"></div>
+        </div>
+        <div style="text-align:center;font-weight:700;font-size:clamp(11px,1.1cqw,15px);letter-spacing:0.16em;text-indent:0.16em;color:#FFFFFF;">DAYS</div>
+      </div>
+      <div style="flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:8px;">
+        <div style="position:relative;container-type:inline-size;aspect-ratio:0.64;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,0.7);">
+          {{ f.hours }}
+          <div style="position:absolute;inset:0;border:1px solid rgba(242,51,63,0.8);pointer-events:none;z-index:6;"></div>
+          <div style="position:absolute;left:0;right:0;bottom:0;height:3px;background:#D2142A;z-index:7;"></div>
+        </div>
+        <div style="text-align:center;font-weight:700;font-size:clamp(11px,1.1cqw,15px);letter-spacing:0.16em;text-indent:0.16em;color:#FFFFFF;">HOURS</div>
+      </div>
+      <div style="flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:8px;">
+        <div style="position:relative;container-type:inline-size;aspect-ratio:0.64;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,0.7);">
+          {{ f.minutes }}
+          <div style="position:absolute;inset:0;border:1px solid rgba(242,51,63,0.8);pointer-events:none;z-index:6;"></div>
+          <div style="position:absolute;left:0;right:0;bottom:0;height:3px;background:#D2142A;z-index:7;"></div>
+        </div>
+        <div style="text-align:center;font-weight:700;font-size:clamp(11px,1.1cqw,15px);letter-spacing:0.16em;text-indent:0.16em;color:#FFFFFF;">MINUTES</div>
+      </div>
+      <div style="flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:8px;">
+        <div style="position:relative;container-type:inline-size;aspect-ratio:0.64;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,0.7);">
+          {{ f.seconds }}
+          <div style="position:absolute;inset:0;border:1px solid rgba(242,51,63,0.8);pointer-events:none;z-index:6;"></div>
+          <div style="position:absolute;left:0;right:0;bottom:0;height:3px;background:#D2142A;z-index:7;"></div>
+        </div>
+        <div style="text-align:center;font-weight:700;font-size:clamp(11px,1.1cqw,15px);letter-spacing:0.16em;text-indent:0.16em;color:#FFFFFF;">SECONDS</div>
+      </div>
+    </div>
+    </div>
+    </sc-if>
+    <p style="margin:0;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:clamp(18px,2.2cqw,34px);letter-spacing:0.04em;text-transform:uppercase;text-align:center;color:#FFFFFF;">A new era begins December 20.</p>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;layout&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;auto&quot;,&quot;grid&quot;,&quot;row&quot;],&quot;default&quot;:&quot;auto&quot;,&quot;tsType&quot;:&quot;'auto'|'grid'|'row'&quot;},&quot;mode&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;live&quot;,&quot;final10&quot;,&quot;zero&quot;],&quot;default&quot;:&quot;live&quot;,&quot;tsType&quot;:&quot;'live'|'final10'|'zero'&quot;}}">
+const RED = '#D2142A';
+const TARGET = Date.parse('2026-12-20T12:00:00-05:00');
+const h = React.createElement;
+const V = { font: "'Anton', sans-serif", weight: 400, fs: '72cqw', dw: '0.52em', top: '#1A1214', bot: '#120C0D', ink: '#FFFFFF', hinge: 'rgba(0,0,0,0.9)', dy: '0.015em' };
+
+const INK = (c) => (c === '1' ? 0.31 : 0.49);
+function Digits({ s }) {
+  const shift = s.length === 2 ? (INK(s[1]) - INK(s[0])) / 4 : 0;
+  return h('div', { style: { position: 'absolute', left: 0, right: 0, top: 0, height: '100%', boxSizing: 'border-box', display: 'flex', alignItems: 'center', justifyContent: 'center', paddingTop: V.dy, transform: `translateX(${(-shift).toFixed(3)}em)` } },
+    s.split('').map((c, i) => h('span', { key: i, style: { display: 'inline-block', width: V.dw, textAlign: 'center' } }, c)));
+}
+
+function Half({ s, half, extra }) {
+  const isTop = half === 'top';
+  return h('div', { style: Object.assign({ position: 'absolute', left: 0, right: 0, height: '50%', overflow: 'hidden', background: isTop ? V.top : V.bot, [isTop ? 'top' : 'bottom']: 0 }, extra || {}) },
+    h('div', { style: { position: 'absolute', left: 0, right: 0, height: '200%', [isTop ? 'top' : 'bottom']: 0 } }, h(Digits, { s })));
+}
+
+function FlipNum({ value, pulse, urgent }) {
+  const [st, setSt] = React.useState({ cur: value, prev: value, k: 0 });
+  if (value !== st.cur) setSt({ cur: value, prev: st.cur, k: st.k + 1 });
+  const flipping = st.k > 0;
+  const kids = [
+    h(Half, { key: 'st', s: st.cur, half: 'top' }),
+    h(Half, { key: 'sb', s: flipping ? st.prev : st.cur, half: 'bot' }),
+  ];
+  if (flipping) {
+    kids.push(
+      h(Half, { key: 'ft' + st.k, s: st.prev, half: 'top', extra: { zIndex: 3, transformOrigin: '50% 100%', transform: 'rotateX(-90deg)', backfaceVisibility: 'hidden', animation: 'gslFlipTop 240ms cubic-bezier(.55,0,.85,.35) both' } }),
+      h(Half, { key: 'fb' + st.k, s: st.cur, half: 'bot', extra: { zIndex: 3, transformOrigin: '50% 0%', transform: 'rotateX(0deg)', backfaceVisibility: 'hidden', animation: 'gslFlipBot 260ms 240ms cubic-bezier(.15,.7,.3,1) both' } })
+    );
+  }
+  kids.push(h('div', { key: 'hinge', style: { position: 'absolute', left: 0, right: 0, top: 'calc(50% - 1px)', height: '2px', background: V.hinge, zIndex: 4 } }));
+  if (pulse && flipping) {
+    kids.push(h('div', { key: 'p' + st.k, style: { position: 'absolute', inset: 0, zIndex: 5, pointerEvents: 'none', opacity: 0, boxShadow: `inset 0 0 0 1px ${RED}, inset 0 0 ${urgent ? 60 : 34}px rgba(210,20,42,${urgent ? 0.6 : 0.35})`, background: `radial-gradient(ellipse at 50% 50%, rgba(210,20,42,${urgent ? 0.22 : 0.1}), transparent 70%)`, animation: `gslPulse ${urgent ? 700 : 900}ms ease-out both` } }));
+  }
+  if (urgent) {
+    kids.push(h('div', { key: 'u', style: { position: 'absolute', inset: 0, zIndex: 5, pointerEvents: 'none', boxShadow: `inset 0 0 0 2px ${RED}, inset 0 0 40px rgba(210,20,42,0.35)` } }));
+  }
+  return h('div', { 'aria-hidden': 'true', style: { position: 'absolute', inset: 0, perspective: '900px', fontFamily: V.font, fontWeight: V.weight, fontSize: V.fs, lineHeight: 1, color: urgent ? '#F2333F' : V.ink, fontVariantNumeric: 'tabular-nums lining-nums', transition: 'color 400ms', userSelect: 'none' } }, kids);
+}
+
+class Component extends DCLogic {
+  state = { now: Date.now() };
+  componentDidMount() {
+    this.base = Date.now();
+    this.onResize = () => this.forceUpdate();
+    window.addEventListener('resize', this.onResize);
+    this.timer = setInterval(() => this.setState({ now: Date.now() }), 200);
+  }
+  componentWillUnmount() { clearInterval(this.timer); window.removeEventListener('resize', this.onResize); }
+  remainingMs() {
+    const mode = this.props.mode ?? 'live';
+    if (mode === 'zero') return 0;
+    if (mode === 'final10') return 12000 - (this.state.now - (this.base || this.state.now)) % 15000;
+    return TARGET - this.state.now;
+  }
+  renderVals() {
+    const total = Math.max(0, Math.ceil(this.remainingMs() / 1000));
+    const p = (n) => String(n).padStart(2, '0');
+    const d = Math.floor(total / 86400), hr = Math.floor(total % 86400 / 3600), m = Math.floor(total % 3600 / 60), s = total % 60;
+    const urgent = total <= 10;
+    const mk = (val, pulse) => h(FlipNum, { value: val, pulse, urgent });
+    const lay = this.props.layout ?? 'auto';
+    const row = lay === 'row' || (lay === 'auto' && typeof window !== 'undefined' && window.innerWidth < 640);
+    return {
+      isGrid: !row,
+      isRow: row,
+      f: { days: mk(p(d)), hours: mk(p(hr)), minutes: mk(p(m)), seconds: mk(p(s), true) },
+      urgentGlow: h('div', { style: { position: 'absolute', inset: 0, pointerEvents: 'none', opacity: urgent ? 1 : 0, transition: 'opacity 800ms', background: 'radial-gradient(ellipse 80% 70% at 50% 60%, rgba(210,20,42,0.28), rgba(210,20,42,0.08) 50%, transparent 75%)' } },
+        urgent && total > 0 ? h('div', { key: 'b' + total, style: { position: 'absolute', inset: 0, opacity: 0, background: 'radial-gradient(ellipse 60% 50% at 50% 60%, rgba(210,20,42,0.3), transparent 70%)', animation: 'gslBeat 900ms ease-out both' } }) : null),
+    };
+  }
+}
+</script>
+</body>
+</html>
