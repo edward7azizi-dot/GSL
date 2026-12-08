@@ -3,6 +3,10 @@
 // /countdown — design changes made there need to be copied into this file.
 import { useEffect, useState } from 'react';
 import { COUNTDOWN_TARGET } from '@/config/season';
+import PosterScreen, { POSTER } from './PosterScreen';
+
+// Local dev only: ?end shows the finished screen without waiting.
+const PREVIEW_END = import.meta.env.DEV && new URLSearchParams(window.location.search).has('end');
 
 const RED = '#D2142A';
 const TARGET = Date.parse(COUNTDOWN_TARGET);
@@ -147,6 +151,7 @@ export default function CountdownPage() {
   const [row, setRow] = useState(isPhone);
 
   useEffect(() => {
+    new Image().src = POSTER;
     const onResize = () => setRow(isPhone());
     window.addEventListener('resize', onResize);
     const timer = setInterval(() => setNow(Date.now()), 200);
@@ -156,7 +161,7 @@ export default function CountdownPage() {
     };
   }, []);
 
-  const total = Math.max(0, Math.ceil((TARGET - now) / 1000));
+  const total = PREVIEW_END ? 0 : Math.max(0, Math.ceil((TARGET - now) / 1000));
   const pad = (n) => String(n).padStart(2, '0');
   const units = [
     ['DAYS', pad(Math.floor(total / 86400))],
@@ -197,9 +202,10 @@ export default function CountdownPage() {
               </div>
             </>
           )}
-          <p role="timer" aria-label={`${Number(units[0][1])} days, ${Number(units[1][1])} hours and ${Number(units[2][1])} minutes remaining. A new era begins December 20.`} style={{ margin: 0, fontWeight: 700, fontSize: 'clamp(18px,2.2cqw,34px)', letterSpacing: '0.04em', textTransform: 'uppercase', textAlign: 'center' }}>A new era begins December 20.</p>
+          <p role="timer" aria-label={`${Number(units[0][1])} days, ${Number(units[1][1])} hours and ${Number(units[2][1])} minutes remaining. A new era begins December 11.`} style={{ margin: 0, fontWeight: 700, fontSize: 'clamp(18px,2.2cqw,34px)', letterSpacing: '0.04em', textTransform: 'uppercase', textAlign: 'center' }}>A new era begins December 11.</p>
         </div>
       </div>
+      {total === 0 && <PosterScreen />}
     </main>
   );
 }
