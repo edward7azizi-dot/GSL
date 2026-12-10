@@ -8,6 +8,6 @@ export const PLAYOFFS_MODE = true;
 // COUNTDOWN_MODE replaces the WHOLE site with the countdown page. Nothing else is
 // removed: set it to false and redeploy to bring the full site back.
 export const COUNTDOWN_MODE = true;
-export const COUNTDOWN_TARGET = '2026-12-11T12:00:00-05:00'; // noon Eastern
+export const COUNTDOWN_TARGET = '2026-12-10T21:00:00-05:00'; // 9 PM Eastern
 // Open the site with ?preview=<this key> to see the real site during the countdown.
 export const COUNTDOWN_PREVIEW_KEY = 'gsl-staff-7k4m9q';

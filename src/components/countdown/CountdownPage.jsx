@@ -202,7 +202,7 @@ export default function CountdownPage() {
               </div>
             </>
           )}
-          <p role="timer" aria-label={`${Number(units[0][1])} days, ${Number(units[1][1])} hours and ${Number(units[2][1])} minutes remaining. A new era begins December 11.`} style={{ margin: 0, fontWeight: 700, fontSize: 'clamp(18px,2.2cqw,34px)', letterSpacing: '0.04em', textTransform: 'uppercase', textAlign: 'center' }}>A new era begins December 11.</p>
+          <p role="timer" aria-label={`${Number(units[0][1])} days, ${Number(units[1][1])} hours and ${Number(units[2][1])} minutes remaining. A new era begins December 10.`} style={{ margin: 0, fontWeight: 700, fontSize: 'clamp(18px,2.2cqw,34px)', letterSpacing: '0.04em', textTransform: 'uppercase', textAlign: 'center' }}>A new era begins December 10.</p>
         </div>
       </div>
       {total === 0 && <PosterScreen />}
